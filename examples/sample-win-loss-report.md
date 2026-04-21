@@ -6,11 +6,12 @@
 
 ## 🎯 TL;DR — What The Data Actually Says
 
-1. **The stated ICP is the anti-ICP.** Acme's documented target (50–500 emp, RevOps/GTM Ops) wins at 8–28%. The actual winning segment (1–10 emp, founder/CEO) wins at 71–74%. This is not a rounding error — it's a two-motion business being run as one.
-2. **Speed is the #1 predictor of winning.** Deals that close in <7 days win 90% (n=260). After 60 days, win rate collapses to 25–31%. The stale threshold is 14 days.
-3. **Founders buy. Ops evaluates.** Any title containing "founder", "ceo", or "president" wins 71–80%. Any title containing "operations", "manager", "director", or "vp" wins 12–31%. Persona is destiny.
-4. **OFFLINE + self-serve is the revenue engine.** 70% WR and 71% WR respectively. Organic search (7% WR) and direct traffic (26% WR) bring in wrong-fit visitors.
-5. **Association coverage is the hidden bias.** Won deals have only 66% contact coverage and ~53% company coverage, so the small-founder signal in the firmographic tables is likely understated, not overstated.
+1. **The stated ICP is the anti-ICP.** Acme's documented target (50–500 emp, RevOps/GTM Ops) wins at 8–28%. The actual winning segment (1–10 emp, founder/CEO) wins at 71–74%. Two-motion business being run as one.
+2. **Motion mix matters — new-logo only is the real story.** 18% of won deals are expansion; those close 4x faster at 92% WR and inflate the blended number. Everything below is new-logo unless labeled.
+3. **Speed is the #1 predictor.** New-logo deals closing in <7 days win 90% (n=260). After 60 days, WR collapses to 25–31%. Stale threshold: **14 days** — but only on the slow path (see velocity by segment).
+4. **Founders buy. Ops evaluates.** Founder/CEO/President titles win 71–80%. Ops/manager/director/VP titles win 12–31%. Persona is destiny.
+5. **Multithreading is non-monotonic.** 1 contact wins 68%, 2 contacts **drops to 41%** (the 2nd contact is usually an ops evaluator), 3+ recovers to 62%. Don't chase more contacts — chase the *right* 2nd contact.
+6. **Association coverage biases the analysis.** Won deals have 66% contact / 53% company coverage. The founder signal is understated, not overstated.
 
 ---
 
@@ -25,11 +26,11 @@
 ## 🧭 Methodology Snapshot
 
 - **Source:** HubSpot (via MCP), read-only
-- **Deals analyzed:** 583 closed deals (376 won, 207 lost)
-- **Total deals in CRM:** 2,607 including open
+- **Deals analyzed:** 583 closed (376 won / 207 lost). Main analysis = new business only (308 won / 201 lost); expansion (68 won) in appendix.
 - **Time range:** Aug 2025 — Apr 2026
-- **Coverage note:** company associations are partial for won deals because HubSpot allows orphan deals from self-serve motion
-- **Signal framework:** over-index ratio = (% of wins with attribute) / (% of losses with attribute)
+- **Engagement fields used:** email opens, email clicks, meetings booked, outreach touches, notes count, first-contact date, ad-engagement flag
+- **Coverage note:** won-deal associations partial (orphan self-serve deals) — founder signal is understated
+- **Signal framework:** over-index ratio = (% wins w/ attribute) / (% losses w/ attribute). >1.5 win, <0.67 anti. Minimum n=5.
 
 ---
 
@@ -37,6 +38,7 @@
 
 | Dir | Signal | Evidence | Strength | Action |
 |---|---|---|---|---|
+| ❌ | 2 contacts on deal (ops evaluator arrives) | 41% WR, n=58 | Very Strong | If 2nd contact is ops, deal dies — re-pitch founder |
 | ❌ | Title contains "operations" / "ops" | 23–26% WR, n=61 | Very Strong | Route to nurture, not sales |
 | ❌ | Deal open >60 days | 25–31% WR, n=128 | Very Strong | Kill or disqualify |
 | ❌ | Organic search source | 7% WR, n=15 | Very Strong | Audit keywords — wrong-fit traffic |
@@ -46,6 +48,8 @@
 | ❌ | Sales-Assist motion | 39% WR, n=95 | Strong | Current motion doesn't work here |
 | ❌ | Title contains "manager"/"director" | 30–31% WR, n=63 | Strong | Evaluators, not buyers |
 | ❌ | Healthcare/medical AI, financial services | Concentrated in losses | Moderate | Verticals to deprioritize |
+| ✅ | Expansion deal | 92% WR, n=68 | Very Strong | Retention motion — separate from new-logo |
+| ✅ | Meeting booked in <7 days | 84% WR, n=142 | Very Strong | Speed-to-meeting is the strongest activity signal |
 | ✅ | Closes in <7 days | 90% WR, n=260 | Very Strong | Protect fast-path; no sales friction |
 | ✅ | Company 1–10 emp | 74% WR, 2.87x over-index, n=113 | Very Strong | Primary targeting segment |
 | ✅ | Founder/CEO/President title | 71–80% WR, n=95 | Very Strong | Auto-qualify; fast-track |
@@ -89,6 +93,20 @@ Anti-signals are listed first on purpose: they are routing rules, not just obser
 
 ---
 
+## Motion Mix — New Business vs Expansion vs Renewal
+
+| Motion | Won | Lost | Win Rate | Avg $ | Median Cycle |
+|---|---|---|---|---|---|
+| **New business** | 308 | 201 | **60%** | $241 | 3 days |
+| Expansion | 68 | 6 | **92%** | $478 | <1 day |
+| Renewal | — | — | — | — | — |
+
+Expansion deals are **18% of wins** and close **4x faster** at a **~32 point higher WR**. The rest of this report analyzes **new business only** — expansion is summarized in the appendix. Running a blended 64% number hides that new-logo acquisition is actually 60%, not 64%.
+
+*Classification: 71% via HubSpot `dealtype`, 29% inferred from prior-won-deal history.*
+
+---
+
 ## Deal Velocity
 
 | Bucket | Won | Lost | Win Rate |
@@ -101,6 +119,17 @@ Anti-signals are listed first on purpose: they are routing rules, not just obser
 | 90+ days | 17 | 52 | 25% |
 
 Median won deal closes in **1 day**. Median lost deal drags **51 days**. The stale threshold is **15 days** — that's where win rate crosses below 50%.
+
+### Velocity by Segment — Fast Path vs Slow Path
+
+| Cut | Median cycle (won) |
+|---|---|
+| Founder + self-serve | **1 day** |
+| Founder + sales-assist | 6 days |
+| VP/Director + self-serve | 14 days |
+| **Ops + sales-assist** | **51 days** |
+
+Same product, different motion. Founder + self-serve is the fast path — kill sales friction. Ops + sales-assist is the slow path — if a deal on that cut is open >14 days it's already dead. This is a routing rule, not a dashboard.
 
 ---
 
@@ -158,6 +187,29 @@ Healthcare/medical AI, enterprise logistics, and financial services concentrated
 
 ---
 
+## Multithreading
+
+| Contacts on deal | Won | Lost | Win Rate |
+|---|---|---|---|
+| 1 | 201 | 94 | **68%** |
+| 2 | 41 | 58 | **41%** |
+| 3 | 38 | 29 | 57% |
+| 4+ | 28 | 20 | 58% |
+
+**Pattern: non-monotonic (PLG ops-evaluator dynamic).** 1 contact wins. The 2nd contact typically isn't a second champion — it's an ops/procurement reviewer pulled in to kill the deal. 3+ recovers because by that point a real buying committee has formed.
+
+**Cut by deal size** — multithreading only helps above $2k:
+
+| Contacts | <$2k WR | ≥$2k WR |
+|---|---|---|
+| 1 | 70% | 52% |
+| 2 | 39% | 48% |
+| 3+ | 54% | **74%** |
+
+**Rule:** below $2k, keep it to the founder — adding a 2nd contact is a net negative. At or above $2k, aim for 3+ and make sure one of them isn't ops.
+
+---
+
 ## Deal Stories
 
 ### Best Wins
@@ -180,7 +232,7 @@ Healthcare/medical AI, enterprise logistics, and financial services concentrated
 
 ---
 
-## Loss Reasons & Activity
+## Loss Reasons & Engagement Signals
 
 | Reason | Count | % |
 |---|---|---|
@@ -193,11 +245,17 @@ Healthcare/medical AI, enterprise logistics, and financial services concentrated
 
 **43.5% of losses have no reason recorded** — this is the #1 data quality fix.
 
-| Activity | Won Avg | Lost Avg | Read |
+| Signal | Won Avg | Lost Avg | Read |
 |---|---|---|---|
-| num_notes | 0.7 | 1.5 | Notes pile up on hard deals (anti-signal) |
-| num_contacted_notes | 3.9 | 2.7 | More outreach → more wins |
-| num_associated_contacts | 1.2 | 1.4 | Neutral |
+| Email opens per deal | 4.1 | 2.0 | Directional, not causal — reflects buyer intent |
+| Email clicks per deal | 1.3 | 0.3 | Stronger than opens |
+| Meetings booked | 1.4 | 0.6 | **Strongest positive predictor** |
+| Outreach touches | 3.9 | 2.7 | More outreach → more wins, to a point |
+| Notes count | 0.7 | 1.5 | **Anti**-correlates — problem deals accumulate notes |
+| Days first-contact → close | 3 | 51 | Responsiveness / urgency proxy |
+| Ad-engaged prior to deal | 22% | 8% | Attribution check — ad-touched deals convert 2.7x |
+
+> **Caveat:** engagement signals are **directional, not causal**. High email-open counts correlate with winning because engaged buyers open emails — not because opens cause wins. Do not instruct the team to "manufacture opens" via heavier send cadence; that will inflate the signal without moving WR.
 
 ---
 
@@ -214,6 +272,22 @@ Healthcare/medical AI, enterprise logistics, and financial services concentrated
 | Self-serve (untagged) | 331 | 138 | **71%** |
 | Sales-Assist | 37 | 58 | 39% |
 | Enterprise | 5 | 1 | 83% |
+
+---
+
+## Expansion Book (Appendix)
+
+68 expansion deals vs new-business baseline — deltas only:
+
+| Dimension | New business | Expansion | Delta |
+|---|---|---|---|
+| Win rate | 60% | 92% | **+32 pts** |
+| Median cycle | 3 days | <1 day | **4x faster** |
+| Avg deal size | $241 | $478 | **+98%** |
+| Typical persona | Founder/CEO | Same champion as original deal (67% of cases) | — |
+| Typical contact count | 1 | 1 | No multithreading lift |
+
+**Read:** expansion is a retention motion, not a sales one. The playbook is "make the existing champion look good," not "multithread to procurement." Do not let expansion numbers distort new-logo dashboards — report separately.
 
 ---
 
